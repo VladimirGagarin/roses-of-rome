@@ -140,29 +140,29 @@ export const ABOUT_SYMBOLS = {
   },
   "our-logo": {
     heading: {
-      en: "The Official Logo of Roses Of Rome Pictures",
-      it: "Il Logo Ufficiale delle Rose di Roma",
+      en: "Roses Of Rome Pictures Logo",
+      it: "Il Logo di Roses Of Rome Pictures",
     },
     intro: {
-      en: "The official logo of Roses Of Rome Pictures is a golden rose enclosed within a laurel wreath. It is the studio's primary emblem and the mark that identifies its film, music, animation, and publishing work.",
-      it: "Il logo ufficiale delle Rose di Roma è una rosa d'oro racchiusa in una corona d'alloro. È l'emblema principale dello studio e il segno che identifica il suo lavoro nel cinema, nella musica, nell'animazione e nell'editoria.",
+      en: "The Roses Of Rome Pictures logo is the official emblem of the studio: a golden rose enclosed within a laurel wreath. This mark identifies Roses Of Rome Pictures across film, music, animation, and publishing.",
+      it: "Il logo di Roses Of Rome Pictures è l'emblema ufficiale dello studio: una rosa d'oro racchiusa in una corona d'alloro. Questo segno identifica Roses Of Rome Pictures nel cinema, nella musica, nell'animazione e nell'editoria.",
     },
     paragraphs: {
       en: [
         "The logo's symbolism is deliberate. The rose represents beauty; the laurel represents love and kindness; gold represents enduring value and aspiration. Together they express the studio's central idea of Aeternum Floreamus — “Let us bloom forever.”",
-        "The mark is used on official materials, title cards, publications, and studio communications. It is designed to work alongside the official flag and the official motto as part of one coherent visual language.",
+        "The Roses Of Rome Pictures logo is used on official materials, title cards, publications, and studio communications. It is designed to work alongside the official flag and the official motto as part of one coherent visual language.",
         "Roses Of Rome Pictures frequently pairs the emblem with Roman and classical imagery, including laurel, roses, architectural motifs, and cinematic environments.",
       ],
       it: [
         "Il simbolismo del logo è preciso. La rosa rappresenta la bellezza; l'alloro rappresenta l'amore e la gentilezza; l'oro rappresenta il valore duraturo e l'aspirazione. Insieme esprimono l'idea centrale dello studio: Aeternum Floreamus — “Fioriamo per sempre.”",
-        "Il segno è usato su materiali ufficiali, titoli, pubblicazioni e comunicazioni dello studio. È pensato per convivere con la bandiera ufficiale e il motto ufficiale come parte di un unico linguaggio visivo coerente.",
+        "Il logo di Roses Of Rome Pictures è usato su materiali ufficiali, titoli, pubblicazioni e comunicazioni dello studio. È pensato per convivere con la bandiera ufficiale e il motto ufficiale come parte di un unico linguaggio visivo coerente.",
         "Le Rose di Roma accompagnano spesso l'emblema con immagini romane e classiche, tra cui alloro, rose, motivi architettonici e ambienti cinematografici.",
       ],
     },
     imageKey: "logo",
     imageAlt: {
-      en: "Official logo of Roses Of Rome Pictures — golden rose and laurel wreath",
-      it: "Logo ufficiale delle Rose di Roma — rosa d'oro e corona d'alloro",
+      en: "Roses Of Rome Pictures logo — official golden rose and laurel wreath emblem",
+      it: "Logo di Roses Of Rome Pictures — emblema ufficiale con rosa d'oro e corona d'alloro",
     },
   },
   "our-motto": {
@@ -271,31 +271,56 @@ const poemWork = (slug, name, description, poem, isAnthem = false) => {
   };
 };
 
-const symbolWork = (slug, name, description) => ({
-  "@type": "VisualArtwork",
-  "@id": `${SITE_URL}/about/${slug}/#artwork`,
-  name,
-  description,
-  url: `${SITE_URL}/about/${slug}/`,
-  image: `${SITE_URL}/rorps.png`,
-  artform: "Emblem",
-  creator: ORG,
-  inLanguage: "en",
-});
+const symbolWork = (slug, name, description) => {
+  const imageBySlug = {
+    "our-logo": `${SITE_URL}/about-assets/transparent_logo.png`,
+    "our-flag": `${SITE_URL}/about-assets/official_flag.png`,
+    "our-motto": `${SITE_URL}/about-assets/official_motto.png`,
+  };
+  const image = imageBySlug[slug] || `${SITE_URL}/rorps.png`;
+
+  if (slug === "our-logo") {
+    return {
+      "@type": "ImageObject",
+      "@id": `${SITE_URL}/about/${slug}/#logo`,
+      name,
+      alternateName: ["Roses Of Rome Pictures logo", "RORP logo", "Roses of Rome logo"],
+      description,
+      contentUrl: image,
+      url: `${SITE_URL}/about/${slug}/`,
+      representativeOfPage: true,
+      caption: "Official logo of Roses Of Rome Pictures — golden rose and laurel wreath",
+      creator: ORG,
+      inLanguage: ["en", "it"],
+    };
+  }
+
+  return {
+    "@type": "VisualArtwork",
+    "@id": `${SITE_URL}/about/${slug}/#artwork`,
+    name,
+    description,
+    url: `${SITE_URL}/about/${slug}/`,
+    image,
+    artform: "Emblem",
+    creator: ORG,
+    inLanguage: "en",
+  };
+};
 
 export const ABOUT_HUB = {
   slug: "about",
   path: "about/",
   title: "About Roses Of Rome Pictures | RORP — Anthem, Flag, Logo, Motto & Vision",
   description:
-    "Discover Roses Of Rome Pictures (RORP), an independent Kenyan creative studio founded 31 July 2025. Explore who we are, our anthem, official flag, logo, motto, motive, vision, and prayer.",
+    "Discover Roses Of Rome Pictures (RORP), an independent Kenyan creative studio founded 31 July 2025. Explore who we are, our anthem, official flag, the Roses Of Rome Pictures logo, motto, motive, vision, and prayer.",
   keywords:
-    "Roses Of Rome Pictures, RORP, about Roses of Rome, Roses of Rome anthem, Roses of Rome flag, Roses of Rome logo, Roses of Rome motto, Aeternum Floreamus, Kenyan creative studio",
+    "Roses Of Rome Pictures, RORP, about Roses of Rome Pictures, Roses Of Rome Pictures logo, Roses of Rome anthem, Roses of Rome flag, Roses of Rome logo, Roses of Rome motto, Aeternum Floreamus, Kenyan creative studio",
   jsonLd: webPageLd({
     path: "about/",
     title: "About Roses Of Rome Pictures | RORP — Anthem, Flag, Logo, Motto & Vision",
     description:
-      "Discover Roses Of Rome Pictures (RORP), an independent Kenyan creative studio founded 31 July 2025. Explore who we are, our anthem, official flag, logo, motto, motive, vision, and prayer.",
+      "Discover Roses Of Rome Pictures (RORP), an independent Kenyan creative studio founded 31 July 2025. Explore who we are, our anthem, official flag, the Roses Of Rome Pictures logo, motto, motive, vision, and prayer.",
     crumbs: [CRUMBS.home, CRUMBS.about],
     mainEntity: ORG,
   }),
@@ -364,19 +389,19 @@ export const ABOUT_SECTIONS = [
     kind: "symbol",
     label: { en: "Our Logo", it: "Il Nostro Logo" },
     summary: {
-      en: "The golden rose and laurel wreath emblem of Roses Of Rome Pictures, and what each element symbolizes.",
-      it: "L'emblema della rosa d'oro e della corona d'alloro delle Rose di Roma, e il significato di ogni elemento.",
+      en: "The Roses Of Rome Pictures logo — a golden rose and laurel wreath emblem — and what each element symbolizes.",
+      it: "Il logo di Roses Of Rome Pictures — un emblema con rosa d'oro e corona d'alloro — e il significato di ogni elemento.",
     },
     title:
-      "Our Logo — The Golden Rose & Laurel Emblem of Roses Of Rome Pictures",
+      "Roses Of Rome Pictures Logo — Official Golden Rose & Laurel Emblem | RORP",
     description:
-      "Explore the official Roses Of Rome Pictures logo: a golden rose enclosed in a laurel wreath, symbolizing beauty, love, kindness, and enduring value.",
+      "The official Roses Of Rome Pictures logo is a golden rose enclosed in a laurel wreath. Discover the meaning, symbolism, and identity behind the RORP logo and Aeternum Floreamus.",
     keywords:
-      "Roses of Rome Pictures logo, Roses of Rome logo, golden rose laurel wreath, RORP logo meaning, Roses of Rome emblem, official logo Roses of Rome",
+      "Roses Of Rome Pictures logo, Roses of Rome Pictures logo, Roses of Rome logo, RORP logo, official Roses Of Rome Pictures logo, golden rose laurel wreath emblem, Roses of Rome emblem",
     mainEntity: symbolWork(
       "our-logo",
-      "The Official Logo of Roses Of Rome Pictures",
-      "The official logo of Roses Of Rome Pictures: a golden rose enclosed in a laurel wreath, symbolizing beauty, love, kindness, and enduring value."
+      "Roses Of Rome Pictures Logo",
+      "The official Roses Of Rome Pictures logo: a golden rose enclosed in a laurel wreath, symbolizing beauty, love, kindness, and Aeternum Floreamus."
     ),
   }),
   section({
@@ -460,6 +485,119 @@ export const ABOUT_SECTIONS = [
     ),
   }),
 ];
+
+export const ABOUT_SUMMARIES = {
+  "who-we-are": {
+    en: [
+      "Roses Of Rome Pictures (RORP) is an independent creative studio and publishing identity founded on 31 July 2025 in Kenya.",
+      "It works across film, original music, animation, visual storytelling, poetry, and publishing.",
+      "Its motto is AETERNUM FLOREAMUS — “Let us bloom forever.”",
+      "Its emblem is a golden rose in a laurel wreath: the rose means beauty, the laurel love and kindness, and gold enduring value.",
+      "The studio also develops the Aeternum Floreamus Production identity and a broader Roses Of Rome family: Pictures, Academy, and Foundation.",
+    ],
+    it: [
+      "Roses Of Rome Pictures (RORP) è uno studio creativo indipendente e un'identità editoriale fondata il 31 luglio 2025 in Kenya.",
+      "Opera nel cinema, nella musica originale, nell'animazione, nella narrazione visiva, nella poesia e nell'editoria.",
+      "Il suo motto è AETERNUM FLOREAMUS — “Fioriamo per sempre.”",
+      "Il suo emblema è una rosa d'oro in una corona d'alloro: la rosa è la bellezza, l'alloro l'amore e la gentilezza, l'oro il valore duraturo.",
+      "Lo studio sviluppa anche l'identità Aeternum Floreamus Production e la famiglia Roses Of Rome: Pictures, Academy e Foundation.",
+    ],
+  },
+  "our-anthem": {
+    en: [
+      "“The Blooming Sonnet” is the official anthem of Roses Of Rome Pictures.",
+      "Its chorus carries the studio's promise: “Roses of Rome, let us bloom forever.”",
+      "It is a song of beauty, memory, and eternal bloom.",
+      "Full lyrics are available in English and Italian, alongside the official video.",
+    ],
+    it: [
+      "“Il Sonetto in Fiore” è l'inno ufficiale delle Rose di Roma.",
+      "Il suo ritornello porta la promessa dello studio: “Rose di Roma, fioriamo per sempre.”",
+      "È un canto di bellezza, memoria e fioritura eterna.",
+      "Il testo completo è disponibile in inglese e italiano, insieme al video ufficiale.",
+    ],
+  },
+  "our-flag": {
+    en: [
+      "The flag is the official emblem of Roses Of Rome Pictures.",
+      "It joins the golden rose, the laurel wreath, and the words AETERNUM FLOREAMUS.",
+      "The rose means beauty, the laurel love and kindness, and gold enduring value.",
+      "It is used across the studio's films, music videos, animation, and publications.",
+    ],
+    it: [
+      "La bandiera è l'emblema ufficiale delle Rose di Roma.",
+      "Unisce la rosa d'oro, la corona d'alloro e le parole AETERNUM FLOREAMUS.",
+      "La rosa è la bellezza, l'alloro l'amore e la gentilezza, l'oro il valore duraturo.",
+      "È usata nei film, nei video musicali, nelle animazioni e nelle pubblicazioni dello studio.",
+    ],
+  },
+  "our-logo": {
+    en: [
+      "The Roses Of Rome Pictures logo is a golden rose enclosed in a laurel wreath.",
+      "It is the studio's primary emblem and the mark that identifies its work.",
+      "The rose means beauty, the laurel love and kindness, and gold enduring value.",
+      "It expresses the studio's motto AETERNUM FLOREAMUS — “Let us bloom forever.”",
+    ],
+    it: [
+      "Il logo di Roses Of Rome Pictures è una rosa d'oro racchiusa in una corona d'alloro.",
+      "È l'emblema principale dello studio e il segno che identifica il suo lavoro.",
+      "La rosa è la bellezza, l'alloro l'amore e la gentilezza, l'oro il valore duraturo.",
+      "Esprime il motto dello studio AETERNUM FLOREAMUS — “Fioriamo per sempre.”",
+    ],
+  },
+  "our-motto": {
+    en: [
+      "The official motto is AETERNUM FLOREAMUS, Latin for “Let us bloom forever.”",
+      "It expresses the belief that beauty, art, kindness, and creativity should flourish beyond their moment.",
+      "It appears on the official logo and the official flag.",
+      "A related phrase, “May You Bloom Forever,” is also part of the studio's language.",
+    ],
+    it: [
+      "Il motto ufficiale è AETERNUM FLOREAMUS, latino per “Fioriamo per sempre.”",
+      "Esprime la convinzione che bellezza, arte, gentilezza e creatività debbano fiorire oltre il loro momento.",
+      "Appare sul logo ufficiale e sulla bandiera ufficiale.",
+      "Un'espressione correlata, “Che tu possa fiorire per sempre,” fa parte del linguaggio dello studio.",
+    ],
+  },
+  "our-motive": {
+    en: [
+      "“Our Motive” is the poetic statement of purpose of Roses Of Rome Pictures.",
+      "It describes blooming in film, in music, and in song.",
+      "It expresses the studio's wish to carry beauty forward through every frame and every tone.",
+    ],
+    it: [
+      "“Il nostro motivo” è la dichiarazione poetica di intenti delle Rose di Roma.",
+      "Descrive il fiorire nel cinema, nella musica e nel canto.",
+      "Esprime il desiderio dello studio di portare la bellezza avanti in ogni immagine e in ogni suono.",
+    ],
+  },
+  "our-vision": {
+    en: [
+      "“Our Vision” sets out the studio's creed.",
+      "Beauty is both heirloom and fire.",
+      "Love conquers all, and kindness crowns us all.",
+      "It envisions art that outlives the moment in which it is created.",
+    ],
+    it: [
+      "“La Nostra Visione” espone il credo dello studio.",
+      "La bellezza è sia eredità sia fiamma.",
+      "L'amore vince su tutto e la gentilezza incorona tutti.",
+      "Immagina un'arte che sopravvive al momento in cui viene creata.",
+    ],
+  },
+  "our-prayer": {
+    en: [
+      "“Our Prayer” is the Roses Of Rome Pictures poem of hope, love, kindness, and beauty.",
+      "It prays that what is beautiful inside us will never die.",
+      "It closes with the promise that we will still remain the Roses of Rome.",
+    ],
+    it: [
+      "“La Nostra Preghiera” è la poesia delle Rose di Roma dedicata alla speranza, all'amore, alla gentilezza e alla bellezza.",
+      "Prega che ciò che è bello dentro di noi non muoia mai.",
+      "Si chiude con la promessa che resteremo sempre le Rose di Roma.",
+    ],
+  },
+};
 
 export const ABOUT_PAGES = Object.fromEntries(
   ABOUT_SECTIONS.map((page) => [page.slug, page])

@@ -7,6 +7,7 @@ import {
   ABOUT_SYMBOLS,
 } from "../../data/aboutPages";
 import { AboutBreadcrumb, AboutRelated } from "./AboutNav";
+import AboutSummary from "./AboutSummary";
 import Poem from "./Poem";
 import OfficialFlag from "../../assets/images/official_flag.png";
 import TransparentLogo from "../../assets/images/transparent_logo.png";
@@ -96,6 +97,10 @@ export default function AboutDetail() {
   return (
     <div className="container page-section about-page about-detail">
       <AboutBreadcrumb currentLabel={page.label[language] || page.label.en} />
+
+      <div className="about-toolbar">
+        <AboutSummary slug={page.slug} />
+      </div>
 
       {page.kind === "poem" ? (
         <PoemSection slug={page.slug} language={language} />

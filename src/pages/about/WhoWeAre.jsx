@@ -7,6 +7,7 @@ import { ABOUT_PAGES } from "../../data/aboutPages";
 import { creativePlaylists } from "../../data/playlists";
 import { VideoLink } from "../../ui/YouTubeOverlay";
 import { AboutBreadcrumb, AboutRelated } from "./AboutNav";
+import AboutSummary from "./AboutSummary";
 import RosPic from "../../assets/images/ros_pic.png";
 import TransparentLogo from "../../assets/images/transparent_logo.png";
 import "../About.css";
@@ -67,6 +68,10 @@ export default function WhoWeAre() {
   return (
     <div className="container page-section about-page about-detail">
       <AboutBreadcrumb currentLabel={page.label[language] || page.label.en} />
+
+      <div className="about-toolbar">
+        <AboutSummary slug={page.slug} />
+      </div>
 
       <article className="wiki-article">
         <h1 className="wiki-title">Who We Are — Roses Of Rome Pictures</h1>
