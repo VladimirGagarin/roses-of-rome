@@ -144,6 +144,16 @@ import N138 from "../assets/audios/qr-short_duet.mp3";
 import N139 from "../assets/audios/qr-short_unison.mp3";
 import N140 from "../assets/audios/show must go on.mp3";
 import N141 from "../assets/audios/siempre corazon.mp3";
+import N142 from "../assets/audios/Aeternum Floreamus (1).mp3";
+import N143 from "../assets/audios/Aeternum Floreamus (2).mp3";
+import N144 from "../assets/audios/Always, En Mi Corazón.mp3";
+import N145 from "../assets/audios/Anniversary Bloom.mp3";
+import N146 from "../assets/audios/Anthem_instrumental (1).mp3";
+import N147 from "../assets/audios/Give Me a Reason to Bloom.mp3";
+import N148 from "../assets/audios/Leo ni Siku Yako-[AudioTrimmer.com] (1).mp3";
+import N149 from "../assets/audios/Our Shining Star (1).mp3";
+import N150 from "../assets/audios/Paint the Heavens.mp3";
+import N151 from "../assets/audios/berlin.mp3";
 import { SONG_UUIDS } from "./songs";
 
 // One stable id per unlisted song: first the reusable crypto-random ids
@@ -246,7 +256,17 @@ UNLISTED_IDS.push(
   "e1269fc2-d664-4b07-ac83-13b169794e88",
   "4b42ea19-fff1-47d2-b3f5-67fb96454d47",
   "5305f2e6-1b5d-43d4-9c52-c0640f5dd751",
-  "863dd5ba-56bc-4beb-a5eb-01981ad4463f"
+  "863dd5ba-56bc-4beb-a5eb-01981ad4463f",
+  "2379493a-2e40-4884-8132-2174556aa996",
+  "f29e808c-cf34-498d-a63b-5a430897a0c7",
+  "0d1ab732-d882-4b83-8610-917d2788e4c2",
+  "0640b3f1-5e00-4e97-bad7-aebc3ce9552e",
+  "b76e070f-4b19-457b-a5d1-28184623742e",
+  "39a4baa9-43d7-4a2d-aab3-02c08809e14c",
+  "83c904db-6f60-4129-8700-97c79e310fd1",
+  "ea58c26c-a438-4f3c-bd6a-510200dc60c4",
+  "7e70f89e-823c-4afc-9aa3-f42620618a01",
+  "4be8bc5b-fc4f-4224-947b-31e1925b81a2"
 );
 
 export function NewSongs() {
@@ -393,5 +413,15 @@ export function NewSongs() {
     { songFile: N139, songName: { en: "QR Short (Unison)", it: "QR Short (Unison)" } },
     { songFile: N140, songName: { en: "show must go on", it: "show must go on" } },
     { songFile: N141, songName: { en: "siempre corazon", it: "siempre corazon" } },
+    { songFile: N142, songName: { en: "Aeternum Floreamus (1)", it: "Aeternum Floreamus (1)" } },
+    { songFile: N143, songName: { en: "Aeternum Floreamus (2)", it: "Aeternum Floreamus (2)" } },
+    { songFile: N144, songName: { en: "Always, En Mi Corazón", it: "Always, En Mi Corazón" } },
+    { songFile: N145, songName: { en: "Anniversary Bloom", it: "Anniversary Bloom" } },
+    { songFile: N146, songName: { en: "Anthem instrumental (1)", it: "Anthem instrumental (1)" } },
+    { songFile: N147, songName: { en: "Give Me a Reason to Bloom", it: "Give Me a Reason to Bloom" } },
+    { songFile: N148, songName: { en: "Leo ni Siku Yako-[AudioTrimmer.com] (1)", it: "Leo ni Siku Yako-[AudioTrimmer.com] (1)" } },
+    { songFile: N149, songName: { en: "Our Shining Star (1)", it: "Our Shining Star (1)" } },
+    { songFile: N150, songName: { en: "Paint the Heavens", it: "Paint the Heavens" } },
+    { songFile: N151, songName: { en: "Berlin", it: "Berlin" } },
   ].map((s, i) => ({ ...s, songId: UNLISTED_IDS[i], songAlbum: "Unlisted" }));
 }
