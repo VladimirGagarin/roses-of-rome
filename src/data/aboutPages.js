@@ -320,6 +320,51 @@ const symbolWork = (slug, name, description) => {
   };
 };
 
+const WHO_TITLE = "Roses Of Rome Pictures (RORP) — Who We Are | About Roses of Rome";
+const WHO_DESCRIPTION =
+  "Roses Of Rome Pictures (RORP), also called Roses of Rome, is an independent Kenyan creative studio and publishing identity founded on 31 July 2025. Learn who we are, our history, motto Aeternum Floreamus, film, music, animation and visual identity.";
+const WHO_KEYWORDS =
+  "Roses Of Rome Pictures, Roses of Rome Pictures, Roses of Rome, RORP, who are Roses Of Rome Pictures, what is RORP, Roses Of Rome Pictures history, Roses of Rome creative studio, Aeternum Floreamus, Kenyan creative studio, RORP film music animation";
+
+const WHO_FAQ_LD = {
+  "@type": "FAQPage",
+  "@id": `${SITE_URL}/about/who-we-are/#faq`,
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "What is Roses Of Rome Pictures?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Roses Of Rome Pictures (RORP), also known as Roses of Rome, is an independent Kenyan creative studio and publishing identity founded on 31 July 2025. It produces film, original music, animation, visual storytelling, poetry and publishing.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What does RORP stand for?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "RORP stands for Roses Of Rome Pictures.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "When was Roses Of Rome Pictures founded?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Roses Of Rome Pictures was founded on 31 July 2025 and is based in Kenya.",
+      },
+    },
+    {
+      "@type": "Question",
+      name: "What is the Roses Of Rome Pictures motto?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The motto of Roses Of Rome Pictures is AETERNUM FLOREAMUS, Latin for \"Let us bloom forever.\"",
+      },
+    },
+  ],
+};
+
 export const ABOUT_HUB = {
   slug: "about",
   path: "about/",
@@ -347,13 +392,10 @@ export const ABOUT_SECTIONS = [
       en: "The studio's history, name and motto, creative work, visual identity, publishing, philosophy, and brand structure.",
       it: "La storia dello studio, il nome e il motto, il lavoro creativo, l'identità visiva, l'editoria, la filosofia e la struttura del marchio.",
     },
-    title:
-      "Who We Are — Roses Of Rome Pictures (RORP) | History, Name & Visual Identity",
-    description:
-      "Who are Roses Of Rome Pictures? Read the studio's history, name and motto, creative work, visual identity, publishing, philosophy, and brand structure. Founded 31 July 2025 in Kenya.",
-    keywords:
-      "Who are Roses Of Rome Pictures, RORP history, Roses of Rome name and motto, Aeternum Floreamus, Kenyan film studio, Roses of Rome visual identity, Roses of Rome publishing, Roses of Rome philosophy",
-    mainEntity: ORG,
+    title: WHO_TITLE,
+    description: WHO_DESCRIPTION,
+    keywords: WHO_KEYWORDS,
+    mainEntity: [ORG, WHO_FAQ_LD],
   }),
   section({
     slug: "our-anthem",

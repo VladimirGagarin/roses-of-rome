@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { FaPlay, FaPause, FaSyncAlt, FaRegHeart, FaHeart, FaMusic, FaTimes, FaShareAlt, FaCheck, FaYoutube } from "react-icons/fa";
 import { FiMaximize2, FiMinimize2 } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
@@ -44,6 +44,32 @@ export default function AudioPlayer({
   const [lyricsExpanded, setLyricsExpanded] = useState(false);
   const [copied, setCopied] = useState(false);
   const [retryPrompt, setRetryPrompt] = useState(false);
+  // Audio is attached lazily: the <audio> gets no src (and preload="none")
+  // until the listener presses play, so a long list never fetches every file.
+  const [armed, setArmed] = useState(false);
+  const armedRef = useRef(false);
+  const pendingPlayRef = useRef(null);
+
+  const playAudio = useCallback((onFail) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!armedRef.current) {
+      pendingPlayRef.current = onFail;
+      armedRef.current = true;
+      setArmed(true);
+      return;
+    }
+    audio.play().catch(onFail);
+  }, []);
+
+  useEffect(() => {
+    if (!armed) return;
+    const audio = audioRef.current;
+    const onFail = pendingPlayRef.current;
+    if (!onFail) return;
+    pendingPlayRef.current = null;
+    if (audio) audio.play().catch(onFail);
+  }, [armed]);
 
   const lyrics = Array.isArray(song?.songLyrics) ? song.songLyrics : [];
   const hasLyrics = lyrics.some((l) => lyricText(l, language));
@@ -114,22 +140,17 @@ export default function AudioPlayer({
     if (rootRef.current && typeof rootRef.current.scrollIntoView === "function") {
       rootRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    const audio = audioRef.current;
-    if (audio) {
-      audio.play().catch(() => setRetryPrompt(true));
-    }
-  }, [autoExpand, hasLyrics, autoPrompt]);
+    playAudio(() => setRetryPrompt(true));
+  }, [autoExpand, hasLyrics, autoPrompt, playAudio]);
 
   useEffect(() => {
     if (playNextCount === 0 || playNextUid !== uid) return;
-    const audio = audioRef.current;
-    if (!audio) return;
     ackPlay();
     if (rootRef.current && typeof rootRef.current.scrollIntoView === "function") {
       rootRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    audio.play().catch(() => setRetryPrompt(true));
-  }, [playNextUid, playNextCount, uid, ackPlay]);
+    playAudio(() => setRetryPrompt(true));
+  }, [playNextUid, playNextCount, uid, ackPlay, playAudio]);
 
   useEffect(() => {
     if (loopDisabled) setIsLooping(false);
@@ -137,12 +158,10 @@ export default function AudioPlayer({
 
   const confirmPlay = () => {
     setRetryPrompt(false);
-    const audio = audioRef.current;
-    if (!audio) return;
     if (rootRef.current && typeof rootRef.current.scrollIntoView === "function") {
       rootRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    audio.play().catch(() => setError(true));
+    playAudio(() => setError(true));
   };
 
   useEffect(() => {
@@ -238,7 +257,7 @@ export default function AudioPlayer({
     if (isPlaying) {
       audio.pause();
     } else {
-      audio.play().catch(() => setError(true));
+      playAudio(() => setError(true));
     }
   };
 
@@ -361,9 +380,9 @@ export default function AudioPlayer({
     <div ref={rootRef} className={`player ${isPlaying ? "playing" : ""}`}>
       <audio
         ref={audioRef}
-        src={song?.songFile}
+        src={armed ? song?.songFile : undefined}
         loop={isLooping}
-        preload="metadata"
+        preload={armed ? "metadata" : "none"}
         onLoadedMetadata={(e) => {
           const audio = e.currentTarget;
           setDuration(audio.duration || 0);

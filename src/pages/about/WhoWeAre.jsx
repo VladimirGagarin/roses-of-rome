@@ -3,7 +3,7 @@ import { FaYoutube } from "react-icons/fa";
 import { useMemo } from "react";
 import { useLanguage } from "../../context/LanguageContext";
 import { useSeo } from "../../hooks/useSeo";
-import { ABOUT_PAGES } from "../../data/aboutPages";
+import { ABOUT_PAGES, ABOUT_SUMMARIES } from "../../data/aboutPages";
 import { creativePlaylists } from "../../data/playlists";
 import { VideoLink } from "../../ui/YouTubeOverlay";
 import { AboutBreadcrumb, AboutRelated } from "./AboutNav";
@@ -46,13 +46,15 @@ const t = {
 export default function WhoWeAre() {
   const { language } = useLanguage();
   const page = ABOUT_PAGES["who-we-are"];
+  const digest = ABOUT_SUMMARIES["who-we-are"];
+  const points = digest?.[language] || digest?.en || [];
 
   useSeo({
     title: page.title,
     description: page.description,
     keywords: page.keywords,
     path: page.path,
-    lang: "en",
+    lang: language,
     customLd: page.jsonLd,
   });
 
@@ -74,13 +76,25 @@ export default function WhoWeAre() {
       </div>
 
       <article className="wiki-article">
-        <h1 className="wiki-title">Who We Are — Roses Of Rome Pictures</h1>
+        <h1 className="wiki-title">Roses Of Rome Pictures (RORP) — Who We Are</h1>
 
         <p className="wiki-shortdesc">
-          RORP is an independent Kenyan creative studio and publishing identity founded in 2025,
-          producing film, music, animation, visual storytelling, and literary works. Its motto is
-          Aeternum Floreamus (“Let us bloom forever”).
+          Roses Of Rome Pictures (RORP), also called Roses of Rome, is an independent Kenyan creative
+          studio and publishing identity founded on 31 July 2025. It produces film, music, animation,
+          visual storytelling, and literary works. Its motto is Aeternum Floreamus (“Let us bloom
+          forever”).
         </p>
+
+        <section className="wiki-section" aria-labelledby="wiki-what">
+          <h2 id="wiki-what">What is Roses Of Rome Pictures?</h2>
+          <p>
+            <strong>Roses Of Rome Pictures</strong> — abbreviated <strong>RORP</strong> and also known
+            as <strong>Roses of Rome</strong> — is an independent Kenyan creative studio and publishing
+            identity founded on 31 July 2025. It creates film, original music, animation, visual
+            storytelling, poetry, and publishing, guided by the motto{" "}
+            <Link to="/about/our-motto/">AETERNUM FLOREAMUS</Link> (“Let us bloom forever”).
+          </p>
+        </section>
 
         <table className="infobox">
           <caption className="infobox-cap">
@@ -113,6 +127,15 @@ export default function WhoWeAre() {
             </tr>
           </tfoot>
         </table>
+
+        <section className="wiki-section" aria-labelledby="wiki-glance">
+          <h2 id="wiki-glance">Roses Of Rome Pictures at a glance</h2>
+          <ul className="wiki-list">
+            {points.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        </section>
 
         <div className="wiki-layout">
           <div className="wiki-body">
@@ -335,6 +358,19 @@ export default function WhoWeAre() {
                 beauty, art, kindness, creativity, and human expression should continue to flourish
                 beyond the moment in which they are created. Read more on the{" "}
                 <Link to="/about/our-motto/">official motto page</Link>.
+              </p>
+            </section>
+
+            <section className="wiki-section" aria-labelledby="wiki-faq">
+              <h2 id="wiki-faq">Frequently asked questions</h2>
+              <h3>What does RORP stand for?</h3>
+              <p>RORP stands for Roses Of Rome Pictures.</p>
+              <h3>When was Roses Of Rome Pictures founded?</h3>
+              <p>Roses Of Rome Pictures was founded on 31 July 2025 and is based in Kenya.</p>
+              <h3>What is the RORP motto?</h3>
+              <p>
+                The motto is <Link to="/about/our-motto/">AETERNUM FLOREAMUS</Link>, Latin for “Let us
+                bloom forever.”
               </p>
             </section>
 
