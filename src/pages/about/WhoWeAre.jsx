@@ -22,6 +22,7 @@ const INFOBOX_ROWS = [
   ["Production identity", "Aeternum Floreamus Production"],
   ["Motto", "AETERNUM FLOREAMUS"],
   ["English", "&ldquo;Let us bloom forever.&rdquo;"],
+  ["Swahili", "&ldquo;Tustawi Milele&rdquo;"],
   ["Slogan", "&ldquo;Connoisseurs of Film, Music &amp; Animation&rdquo;"],
   [
     "Primary platforms",

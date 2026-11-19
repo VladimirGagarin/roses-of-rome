@@ -237,6 +237,43 @@
   white-space: nowrap;
 }
 
+.waveform-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  margin: 0 0 1rem;
+}
+
+.waveform {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.waveform:focus-visible {
+  outline: 2px solid var(--ro-gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.waveform-bar {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: rgba(36, 29, 21, 0.18);
+  transition: background 0.12s linear;
+}
+
+.waveform-bar.played {
+  background: linear-gradient(180deg, var(--ro-gold-bright), var(--ro-gold-deep));
+}
+
 .player-lyrics {
   margin-top: 0.9rem;
   padding: 0.9rem 1rem;
@@ -490,6 +527,19 @@
 
   .lyrics-panel .player-controls {
     row-gap: 0.7rem;
+  }
+
+  .waveform-row {
+    gap: 0.5rem;
+  }
+
+  .waveform {
+    height: 28px;
+    gap: 1px;
+  }
+
+  .waveform-row .player-time {
+    font-size: 0.72rem;
   }
 
   .lyrics-panel .player-progress-row {

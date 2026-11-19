@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FaPlay, FaPause, FaSyncAlt, FaRegHeart, FaHeart, FaMusic, FaTimes, FaShareAlt, FaCheck, FaYoutube } from "react-icons/fa";
 import { FiMaximize2, FiMinimize2 } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
@@ -17,6 +17,20 @@ function lyricText(line, language) {
   if (!line || !line.text) return "";
   if (typeof line.text === "string") return line.text;
   return line.text[language] || line.text.en || "";
+}
+
+const WAVEFORM_BARS = 56;
+
+function waveformBars(uid) {
+  let seed = 0;
+  for (let i = 0; i < uid.length; i += 1) {
+    seed = (seed * 31 + uid.charCodeAt(i)) >>> 0;
+  }
+  return Array.from({ length: WAVEFORM_BARS }, (_, index) => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    const envelope = 0.55 + 0.45 * Math.sin((index / (WAVEFORM_BARS - 1)) * Math.PI);
+    return Math.max(14, Math.round((18 + ((seed >>> 24) / 255) * 82) * envelope));
+  });
 }
 
 /**
@@ -77,8 +91,10 @@ export default function AudioPlayer({
   const album = song?.songAlbum || "";
   const uid = song?.songId || song?.songFile || "";
   const hasId = Boolean(song?.songId);
+  const bars = useMemo(() => waveformBars(uid), [uid]);
 
   const activeId = useAudioStore((s) => s.activeId);
+  const isCurrent = activeId === uid;
   const setActive = useAudioStore((s) => s.setActive);
   const clearActive = useAudioStore((s) => s.clearActive);
   const markEnded = useAudioStore((s) => s.markEnded);
@@ -261,12 +277,51 @@ export default function AudioPlayer({
     }
   };
 
-  const seek = (e) => {
+  const seekTo = (ratio) => {
     const audio = audioRef.current;
     if (!audio || !duration) return;
+    audio.currentTime = Math.min(1, Math.max(0, ratio)) * duration;
+    setCurrentTime(audio.currentTime);
+    setProgress(audio.currentTime / duration);
+  };
+
+  const seek = (e) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = (e.clientX - rect.left) / rect.width;
-    audio.currentTime = ratio * duration;
+    seekTo((e.clientX - rect.left) / rect.width);
+  };
+
+  const scrubbingRef = useRef(false);
+  const onWaveformPointerDown = (event) => {
+    scrubbingRef.current = true;
+    event.currentTarget.setPointerCapture?.(event.pointerId);
+    seek(event);
+  };
+  const onWaveformPointerMove = (event) => {
+    if (scrubbingRef.current) seek(event);
+  };
+  const onWaveformPointerUp = (event) => {
+    scrubbingRef.current = false;
+    if (event.currentTarget.hasPointerCapture?.(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+  };
+
+  const onWaveformKeyDown = (event) => {
+    const audio = audioRef.current;
+    if (!audio || !duration) return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      seekTo((audio.currentTime + 5) / duration);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      seekTo((audio.currentTime - 5) / duration);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      seekTo(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      seekTo(1);
+    }
   };
 
   const renderControls = (big) => (
@@ -284,6 +339,36 @@ export default function AudioPlayer({
               className="player-progress-fill"
               style={{ width: `${progress * 100}%` }}
             />
+          </div>
+          <span className="player-time">{formatTime(duration)}</span>
+        </div>
+      )}
+
+      {!big && isCurrent && (
+        <div className="waveform-row">
+          <span className="player-time">{formatTime(currentTime)}</span>
+          <div
+            className="waveform"
+            role="slider"
+            tabIndex={0}
+            aria-label={t.seek[language]}
+            aria-valuemin={0}
+            aria-valuemax={Math.round(duration) || 0}
+            aria-valuenow={Math.round(currentTime)}
+            aria-valuetext={`${formatTime(currentTime)} / ${formatTime(duration)}`}
+            onPointerDown={onWaveformPointerDown}
+            onPointerMove={onWaveformPointerMove}
+            onPointerUp={onWaveformPointerUp}
+            onPointerCancel={onWaveformPointerUp}
+            onKeyDown={onWaveformKeyDown}
+          >
+            {bars.map((height, index) => (
+              <span
+                key={index}
+                className={`waveform-bar${index / WAVEFORM_BARS <= progress ? " played" : ""}`}
+                style={{ height: `${height}%` }}
+              />
+            ))}
           </div>
           <span className="player-time">{formatTime(duration)}</span>
         </div>
