@@ -5,9 +5,10 @@ export default function Poem({
   language,
   className = "",
   titleLink,
+  title,
   titleAs = "h2",
 }) {
-  const title = data.title[language] || data.title.en;
+  const heading = title || data.title[language] || data.title.en;
   const Heading = titleAs;
 
   return (
@@ -19,10 +20,10 @@ export default function Poem({
             title={titleLink.ytTitle}
             className="poem-title-link"
           >
-            {title}
+            {heading}
           </VideoLink>
         ) : (
-          title
+          heading
         )}
       </Heading>
       {data.verses.map((block, bi) => (

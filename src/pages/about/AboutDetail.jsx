@@ -51,7 +51,7 @@ function SymbolSection({ slug, language }) {
   );
 }
 
-function PoemSection({ slug, language }) {
+function PoemSection({ slug, language, heading }) {
   const poem = ABOUT_POEMS[slug];
   const className =
     slug === "our-anthem"
@@ -70,6 +70,7 @@ function PoemSection({ slug, language }) {
         language={language}
         className={className}
         titleLink={poem.video}
+        title={heading ? heading[language] || heading.en : undefined}
         titleAs="h1"
       />
     </>
@@ -103,7 +104,7 @@ export default function AboutDetail() {
       </div>
 
       {page.kind === "poem" ? (
-        <PoemSection slug={page.slug} language={language} />
+        <PoemSection slug={page.slug} language={language} heading={page.heading} />
       ) : (
         <SymbolSection slug={page.slug} language={language} />
       )}

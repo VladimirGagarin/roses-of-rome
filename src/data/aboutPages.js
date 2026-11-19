@@ -79,8 +79,8 @@ export const ABOUT_POEMS = {
       ytTitle: "Roses Of Rome Pictures Anthem | The Blooming Sonnet | With Official Flag",
     },
     intro: {
-      en: "The official anthem of Roses Of Rome Pictures is “The Blooming Sonnet” — a song of beauty, memory, and the eternal bloom of the studio. Its chorus carries the studio's promise: “Roses of Rome, let us bloom forever.”",
-      it: "L'inno ufficiale delle Rose di Roma è “Il Sonetto in Fiore” — un canto di bellezza, memoria e fioritura eterna dello studio. Il suo ritornello porta la promessa dello studio: “Rose di Roma, fioriamo per sempre.”",
+      en: "The official anthem of Roses Of Rome Pictures — the RORP anthem — is “The Blooming Sonnet,” a song of beauty, memory, and the eternal bloom of the studio. Its chorus carries the studio's promise: “Roses of Rome, let us bloom forever.”",
+      it: "L'inno ufficiale delle Rose di Roma — l'inno RORP — è “Il Sonetto in Fiore,” un canto di bellezza, memoria e fioritura eterna dello studio. Il suo ritornello porta la promessa dello studio: “Rose di Roma, fioriamo per sempre.”",
     },
   },
   "our-motive": {
@@ -113,12 +113,12 @@ export const ABOUT_POEMS = {
 export const ABOUT_SYMBOLS = {
   "our-flag": {
     heading: {
-      en: "The Official Flag of Roses Of Rome Pictures",
-      it: "La Bandiera Ufficiale delle Rose di Roma",
+      en: "Roses Of Rome Pictures Flag",
+      it: "La Bandiera di Roses Of Rome Pictures",
     },
     intro: {
-      en: "The flag of Roses Of Rome Pictures carries the studio's visual identity into the world. It joins the golden rose, the laurel wreath, and the words AETERNUM FLOREAMUS into a single emblem of beauty, kindness, and lasting creativity.",
-      it: "La bandiera delle Rose di Roma porta nel mondo l'identità visiva dello studio. Unisce la rosa d'oro, la corona d'alloro e le parole AETERNUM FLOREAMUS in un unico emblema di bellezza, gentilezza e creatività duratura.",
+      en: "The Roses Of Rome Pictures flag is the studio's official flag: a golden rose, a laurel wreath, and the words AETERNUM FLOREAMUS joined into one emblem of beauty, kindness, and lasting creativity.",
+      it: "La bandiera di Roses Of Rome Pictures è la bandiera ufficiale dello studio: una rosa d'oro, una corona d'alloro e le parole AETERNUM FLOREAMUS riunite in un unico emblema di bellezza, gentilezza e creatività duratura.",
     },
     paragraphs: {
       en: [
@@ -134,8 +134,8 @@ export const ABOUT_SYMBOLS = {
     },
     imageKey: "flag",
     imageAlt: {
-      en: "Official flag of Roses Of Rome Pictures",
-      it: "Bandiera ufficiale delle Rose di Roma",
+      en: "Roses Of Rome Pictures flag — official golden rose and laurel wreath flag",
+      it: "Bandiera di Roses Of Rome Pictures — bandiera ufficiale con rosa d'oro e corona d'alloro",
     },
   },
   "our-logo": {
@@ -167,12 +167,12 @@ export const ABOUT_SYMBOLS = {
   },
   "our-motto": {
     heading: {
-      en: "Our Motto — AETERNUM FLOREAMUS",
-      it: "Il Nostro Motto — AETERNUM FLOREAMUS",
+      en: "Roses Of Rome Pictures Motto — AETERNUM FLOREAMUS",
+      it: "Il Motto di Roses Of Rome Pictures — AETERNUM FLOREAMUS",
     },
     intro: {
-      en: "The official motto of Roses Of Rome Pictures is AETERNUM FLOREAMUS, Latin for “Let us bloom forever.” It is the heart of the studio's identity and the idea that connects its films, music, animation, poetry, and publishing.",
-      it: "Il motto ufficiale delle Rose di Roma è AETERNUM FLOREAMUS, latino per “Fioriamo per sempre.” È il cuore dell'identità dello studio e l'idea che unisce i suoi film, la sua musica, l'animazione, la poesia e l'editoria.",
+      en: "The Roses Of Rome Pictures motto is AETERNUM FLOREAMUS, Latin for “Let us bloom forever.” It is the heart of the studio's identity and the idea that connects its films, music, animation, poetry, and publishing.",
+      it: "Il motto di Roses Of Rome Pictures è AETERNUM FLOREAMUS, latino per “Fioriamo per sempre.” È il cuore dell'identità dello studio e l'idea che unisce i suoi film, la sua musica, l'animazione, la poesia e l'editoria.",
     },
     paragraphs: {
       en: [
@@ -204,6 +204,7 @@ function section({
   label,
   summary,
   kind,
+  heading,
   title,
   description,
   keywords,
@@ -216,6 +217,7 @@ function section({
     kind,
     label,
     summary,
+    heading,
     title,
     description,
     keywords,
@@ -250,10 +252,12 @@ const poemWork = (slug, name, description, poem, isAnthem = false) => {
     return {
       ...common,
       alternateName: [
+        "RORP Anthem",
         "Our Anthem",
         "Blooming Sonnet",
         "The Blooming Sonnet",
         "Roses Of Rome Pictures Anthem",
+        "Roses of Rome anthem",
       ],
       genre: "Anthem",
       lyrics: {
@@ -277,14 +281,20 @@ const symbolWork = (slug, name, description) => {
     "our-flag": `${SITE_URL}/about-assets/official_flag.png`,
     "our-motto": `${SITE_URL}/about-assets/official_motto.png`,
   };
+  const alternateBySlug = {
+    "our-logo": ["Roses Of Rome Pictures logo", "Roses of Rome logo", "RORP logo"],
+    "our-flag": ["Roses Of Rome Pictures flag", "Roses of Rome flag", "RORP flag"],
+    "our-motto": ["Roses Of Rome Pictures motto", "RORP motto", "Aeternum Floreamus"],
+  };
   const image = imageBySlug[slug] || `${SITE_URL}/rorps.png`;
+  const alternateName = alternateBySlug[slug];
 
   if (slug === "our-logo") {
     return {
       "@type": "ImageObject",
       "@id": `${SITE_URL}/about/${slug}/#logo`,
       name,
-      alternateName: ["Roses Of Rome Pictures logo", "RORP logo", "Roses of Rome logo"],
+      alternateName,
       description,
       contentUrl: image,
       url: `${SITE_URL}/about/${slug}/`,
@@ -299,12 +309,14 @@ const symbolWork = (slug, name, description) => {
     "@type": "VisualArtwork",
     "@id": `${SITE_URL}/about/${slug}/#artwork`,
     name,
+    alternateName,
     description,
     url: `${SITE_URL}/about/${slug}/`,
     image,
     artform: "Emblem",
+    caption: `${name} — official emblem of Roses Of Rome Pictures`,
     creator: ORG,
-    inLanguage: "en",
+    inLanguage: ["en", "it"],
   };
 };
 
@@ -347,19 +359,20 @@ export const ABOUT_SECTIONS = [
     slug: "our-anthem",
     kind: "poem",
     label: { en: "Our Anthem", it: "Il Nostro Inno" },
+    heading: { en: "RORP Anthem — Blooming Sonnet", it: "Inno RORP — Il Sonetto in Fiore" },
     summary: {
       en: "The official Roses Of Rome anthem, “Blooming Sonnet,” with full lyrics in English and Italian plus the official video.",
       it: "L'inno ufficiale delle Rose di Roma, “Il Sonetto in Fiore,” con testo completo in inglese e italiano e il video ufficiale.",
     },
     title:
-      "Our Anthem — Blooming Sonnet | Roses Of Rome Pictures Anthem Lyrics & Video",
+      "RORP Anthem — Blooming Sonnet | Roses Of Rome Pictures Anthem Lyrics & Video",
     description:
-      "Listen to and read the official Roses Of Rome Pictures anthem, “Blooming Sonnet” — “Roses of Rome, let us bloom forever.” Full lyrics in English and Italian, with the official video.",
+      "Listen to and read the official Roses Of Rome Pictures anthem (RORP anthem), “Blooming Sonnet” — “Roses of Rome, let us bloom forever.” Full lyrics in English and Italian, with the official video.",
     keywords:
-      "Roses of Rome Pictures anthem, Roses of Rome anthem, Blooming Sonnet, The Blooming Sonnet lyrics, Roses of Rome let us bloom forever, RORP anthem, Aeternum Floreamus song, Roses of Rome music",
+      "RORP anthem, Roses of Rome Pictures anthem, Roses of Rome anthem, Blooming Sonnet, The Blooming Sonnet lyrics, Roses of Rome let us bloom forever, Aeternum Floreamus song, Roses of Rome music",
     mainEntity: poemWork(
       "our-anthem",
-      "Our Anthem — Blooming Sonnet",
+      "RORP Anthem — Blooming Sonnet",
       "The official anthem of Roses Of Rome Pictures, also known as The Blooming Sonnet. The song carries the studio's promise: “Roses of Rome, let us bloom forever.”",
       anthem,
       true
@@ -373,15 +386,15 @@ export const ABOUT_SECTIONS = [
       en: "The official flag of Roses Of Rome Pictures, its Roman symbolism, colors, and place in the studio's visual identity.",
       it: "La bandiera ufficiale delle Rose di Roma, il suo simbolismo romano, i colori e il suo ruolo nell'identità visiva dello studio.",
     },
-    title: "Our Flag — The Official Flag of Roses Of Rome Pictures | RORP",
+    title: "Roses Of Rome Pictures Flag — Official Flag & Symbolism | RORP",
     description:
-      "See the official flag of Roses Of Rome Pictures and discover its symbolism, colors, and meaning within the studio's Aeternum Floreamus identity.",
+      "See the Roses Of Rome Pictures flag, the official flag of the studio: a golden rose, a laurel wreath, and the motto AETERNUM FLOREAMUS, with its full symbolism and meaning.",
     keywords:
-      "Roses of Rome Pictures flag, Roses of Rome flag, RORP official flag, Roses of Rome emblem, Aeternum Floreamus flag, Kenyan creative studio flag",
+      "Roses Of Rome Pictures flag, Roses of Rome Pictures flag, Roses of Rome flag, RORP flag, official Roses Of Rome Pictures flag, golden rose laurel wreath flag, Roses of Rome emblem, Aeternum Floreamus flag",
     mainEntity: symbolWork(
       "our-flag",
-      "The Official Flag of Roses Of Rome Pictures",
-      "The official flag of Roses Of Rome Pictures, combining the golden rose, laurel wreath, and Aeternum Floreamus motto."
+      "Roses Of Rome Pictures Flag",
+      "The official Roses Of Rome Pictures flag, combining the golden rose, laurel wreath, and Aeternum Floreamus motto."
     ),
   }),
   section({
@@ -413,30 +426,31 @@ export const ABOUT_SECTIONS = [
       it: "AETERNUM FLOREAMUS — “Fioriamo per sempre” — il motto latino al cuore dello studio.",
     },
     title:
-      "Our Motto — AETERNUM FLOREAMUS | Let Us Bloom Forever — Roses Of Rome",
+      "RORP Motto — AETERNUM FLOREAMUS | Let Us Bloom Forever — Roses Of Rome Pictures",
     description:
-      "AETERNUM FLOREAMUS means “Let us bloom forever.” Discover the official motto of Roses Of Rome Pictures and the meaning behind the studio's creative philosophy.",
+      "AETERNUM FLOREAMUS means “Let us bloom forever.” Discover the Roses Of Rome Pictures motto (RORP motto) and the meaning behind the studio's creative philosophy.",
     keywords:
-      "Roses of Rome motto, Aeternum Floreamus, Let us bloom forever, Roses of Rome Pictures motto, Aeternum Floreamus meaning, RORP motto",
+      "Roses Of Rome Pictures motto, Roses of Rome motto, RORP motto, Aeternum Floreamus, Let us bloom forever, Aeternum Floreamus meaning",
     mainEntity: symbolWork(
       "our-motto",
-      "Our Motto — AETERNUM FLOREAMUS",
-      "AETERNUM FLOREAMUS, Latin for “Let us bloom forever,” is the official motto of Roses Of Rome Pictures."
+      "Roses Of Rome Pictures Motto — AETERNUM FLOREAMUS",
+      "AETERNUM FLOREAMUS, Latin for “Let us bloom forever,” is the official Roses Of Rome Pictures motto."
     ),
   }),
   section({
     slug: "our-motive",
     kind: "poem",
     label: { en: "Our Motive", it: "Il Nostro Motivo" },
+    heading: { en: "RORP Motive — Our Motive", it: "Motivo RORP — Il Nostro Motivo" },
     summary: {
       en: "The poetic statement of purpose behind Roses Of Rome Pictures: blooming in film, music, and song.",
       it: "La dichiarazione poetica di intenti delle Rose di Roma: fiorire nel cinema, nella musica e nel canto.",
     },
-    title: "Our Motive — The Creative Purpose of Roses Of Rome Pictures",
+    title: "RORP Motive — The Creative Purpose of Roses Of Rome Pictures",
     description:
-      "Read “Our Motive,” the poetic statement of purpose of Roses Of Rome Pictures: blooming in film, music, and song while carrying beauty forward.",
+      "Read “Our Motive,” the poetic statement of purpose of Roses Of Rome Pictures (RORP motive): blooming in film, music, and song while carrying beauty forward.",
     keywords:
-      "Roses of Rome motive, Our Motive Roses of Rome, Roses of Rome Pictures purpose, Roses of Rome poem, RORP creative mission",
+      "RORP motive, Roses Of Rome Pictures motive, Roses of Rome motive, Our Motive Roses of Rome, Roses of Rome Pictures purpose, Roses of Rome poem, RORP creative mission",
     mainEntity: poemWork(
       "our-motive",
       "Our Motive",
@@ -448,15 +462,16 @@ export const ABOUT_SECTIONS = [
     slug: "our-vision",
     kind: "poem",
     label: { en: "Our Vision", it: "La Nostra Visione" },
+    heading: { en: "RORP Vision — Our Vision", it: "Visione RORP — La Nostra Visione" },
     summary: {
       en: "Beauty as heirloom and fire, love conquering all, and kindness crowning us all — the studio's poetic vision.",
       it: "La bellezza come eredità e fiamma, l'amore che vince su tutto e la gentilezza che incorona tutti — la visione poetica dello studio.",
     },
-    title: "Our Vision — Beauty, Love & Kindness | Roses Of Rome Pictures",
+    title: "RORP Vision — Beauty, Love & Kindness | Roses Of Rome Pictures",
     description:
-      "Read “Our Vision” by Roses Of Rome Pictures — a poetic vision of beauty as heirloom and fire, love conquering all, and kindness crowning us all.",
+      "Read “Our Vision” by Roses Of Rome Pictures (RORP vision) — a poetic vision of beauty as heirloom and fire, love conquering all, and kindness crowning us all.",
     keywords:
-      "Roses of Rome vision, Our Vision Roses of Rome, Roses of Rome Pictures vision, Roses of Rome poem, RORP vision, Aeternum Floreamus vision",
+      "RORP vision, Roses Of Rome Pictures vision, Roses of Rome vision, Our Vision Roses of Rome, Roses of Rome poem, Aeternum Floreamus vision",
     mainEntity: poemWork(
       "our-vision",
       "Our Vision",
@@ -468,15 +483,16 @@ export const ABOUT_SECTIONS = [
     slug: "our-prayer",
     kind: "poem",
     label: { en: "Our Prayer", it: "La Nostra Preghiera" },
+    heading: { en: "RORP Prayer — Our Prayer", it: "Preghiera RORP — La Nostra Preghiera" },
     summary: {
       en: "A poem of hope, love, kindness, and beauty — and the promise that we still remain the Roses of Rome.",
       it: "Una poesia di speranza, amore, gentilezza e bellezza — e la promessa che resteremo sempre le Rose di Roma.",
     },
-    title: "Our Prayer — The Roses Of Rome Pictures Prayer & Poem",
+    title: "RORP Prayer — The Roses Of Rome Pictures Prayer & Poem",
     description:
-      "Read “Our Prayer,” the Roses Of Rome Pictures poem of hope, love, kindness, and beauty, ending with the promise: we still remain the Roses of Rome.",
+      "Read “Our Prayer,” the Roses Of Rome Pictures prayer (RORP prayer) and poem of hope, love, kindness, and beauty, ending with the promise: we still remain the Roses of Rome.",
     keywords:
-      "Roses of Rome prayer, Our Prayer Roses of Rome, Roses of Rome Pictures prayer, Roses of Rome poem, RORP prayer",
+      "RORP prayer, Roses Of Rome Pictures prayer, Roses of Rome prayer, Our Prayer Roses of Rome, Roses of Rome poem",
     mainEntity: poemWork(
       "our-prayer",
       "Our Prayer",
