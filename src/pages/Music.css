@@ -4,51 +4,157 @@
 
 .music-cats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.4rem;
 }
 
 .music-cat-card {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+  overflow: hidden;
   border: 1px solid var(--ro-border-gold);
   border-radius: 14px;
   background: transparent;
   transition:
-    background 0.2s ease,
     border-color 0.2s ease,
+    box-shadow 0.2s ease,
     transform 0.2s ease;
 }
 
 .music-cat-card:hover {
   border-color: var(--ro-red);
-  background: rgba(255, 255, 255, 0.04);
+  box-shadow: var(--ro-shadow-md);
   transform: translateY(-2px);
 }
 
-.music-cat-card-select {
-  width: 100%;
-  padding: 1.4rem 3rem 1.2rem 1.4rem;
-  border: 0;
-  background: transparent;
-  color: var(--ro-ink);
-  text-align: left;
-  font: inherit;
-  cursor: pointer;
+.music-cat-card-reverse {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
 }
 
-.music-cat-card-name {
+.music-cat-card-reverse .music-cat-card-art {
+  order: 2;
+}
+
+.music-cat-card-reverse .music-cat-card-body {
+  order: 1;
+}
+
+.music-cat-card-art {
+  position: relative;
+  min-height: 240px;
+  overflow: hidden;
+  background: var(--ro-gold-soft);
+}
+
+.music-cat-card-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(12, 8, 3, 0.72));
+  pointer-events: none;
+}
+
+.music-cat-card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.music-cat-card:hover .music-cat-card-art img {
+  transform: scale(1.04);
+}
+
+.music-cat-card-count {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0.9rem;
+  z-index: 1;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(12, 8, 3, 0.55);
+  color: #fff;
   font-family: var(--ro-font-display);
-  font-size: 1.05rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+.music-cat-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.music-cat-card-kicker {
+  color: var(--ro-red);
+  font-family: var(--ro-font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.music-cat-card-name {
+  margin: 0;
+  font-family: var(--ro-font-display);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.music-cat-card-description {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--ro-ink-soft);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.music-cat-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.music-cat-card-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid var(--ro-red);
+  border-radius: 999px;
+  background: var(--ro-red);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.music-cat-card-select:hover {
+  background: var(--ro-red-bright);
+  border-color: var(--ro-red-bright);
+  box-shadow: 0 0 0 4px var(--ro-red-soft);
+  transform: translateY(-1px);
+}
+
 .music-cat-card-info {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  width: 34px;
-  height: 34px;
+  position: static;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
   border: 1px solid var(--ro-border-gold);
   border-radius: 50%;
   background: rgba(201, 162, 39, 0.12);
@@ -65,7 +171,23 @@
 
 .music-cat-card-info:hover {
   transform: scale(1.08);
-  box-shadow: 0 0 0 4px rgba(139, 26, 43, 0.12);
+  box-shadow: 0 0 0 4px var(--ro-red-soft);
+}
+
+@media (max-width: 760px) {
+  .music-cat-card,
+  .music-cat-card-reverse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .music-cat-card-reverse .music-cat-card-art,
+  .music-cat-card-reverse .music-cat-card-body {
+    order: initial;
+  }
+
+  .music-cat-card-art {
+    min-height: 200px;
+  }
 }
 
 /* ---------- Category info overlay ---------- */

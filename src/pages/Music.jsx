@@ -8,6 +8,8 @@ import AudioPlayer from "../ui/AudioPlayer";
 import { RosesOfRomeSongs } from "../data/songs";
 import { NewSongs } from "../data/newSongs";
 import { songSlug } from "../data/songSlug";
+import AlbumArtOne from "../assets/images/ror.png";
+import AlbumArtTwo from "../assets/images/ror2.png";
 import "./Music.css";
 
 const SITE_URL = "https://vladimirgagarin.github.io/roses-of-rome";
@@ -89,6 +91,8 @@ export default function Music() {
     back: { en: "All Albums", it: "Tutti gli Album" },
     about: { en: "About this Album", it: "Info su questo Album" },
     info: { en: "Album info", it: "Info album" },
+    album: { en: "Album", it: "Album" },
+    listen: { en: "Listen to album", it: "Ascolta l'album" },
     close: { en: "Close", it: "Chiudi" },
     auto: { en: "Autoplay Next", it: "Riproduci Avanti" },
   };
@@ -460,26 +464,58 @@ export default function Music() {
         </>
       ) : (
         <div className="music-cats-grid">
-          {albums.map(([album]) => (
-            <div className="music-cat-card" key={album}>
-              <button
-                type="button"
-                className="music-cat-card-select"
-                onClick={() => selectCategory(album)}
+          {albums.map(([album, albumSongs], albumIndex) => {
+            const description =
+              CATEGORY_INFO[album]?.[language] ||
+              CATEGORY_INFO[album]?.en ||
+              t.sub[language];
+            return (
+              <article
+                className={`music-cat-card ${
+                  albumIndex % 2 === 1 ? "music-cat-card-reverse" : ""
+                }`}
+                key={album}
               >
-                <span className="music-cat-card-name">{album}</span>
-              </button>
-              <button
-                type="button"
-                className="music-cat-card-info"
-                onClick={() => setInfoAlbum(album)}
-                aria-label={`${t.info[language]}: ${album}`}
-                title={t.info[language]}
-              >
-                <FaInfoCircle />
-              </button>
-            </div>
-          ))}
+                <div className="music-cat-card-art">
+                  <img
+                    src={albumIndex % 2 === 0 ? AlbumArtOne : AlbumArtTwo}
+                    alt={`${album} artwork`}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span className="music-cat-card-count">
+                    {albumSongs.length} {t.count[language]}
+                  </span>
+                </div>
+                <div className="music-cat-card-body">
+                  <span className="music-cat-card-kicker">
+                    {t.album[language]}
+                  </span>
+                  <h2 className="music-cat-card-name">{album}</h2>
+                  <p className="music-cat-card-description">{description}</p>
+                  <div className="music-cat-card-actions">
+                    <button
+                      type="button"
+                      className="music-cat-card-select"
+                      onClick={() => selectCategory(album)}
+                    >
+                      <FaPlay aria-hidden="true" />
+                      {t.listen[language]}
+                    </button>
+                    <button
+                      type="button"
+                      className="music-cat-card-info"
+                      onClick={() => setInfoAlbum(album)}
+                      aria-label={`${t.info[language]}: ${album}`}
+                      title={t.info[language]}
+                    >
+                      <FaInfoCircle />
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       )}
 
