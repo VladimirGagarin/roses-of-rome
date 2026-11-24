@@ -256,6 +256,10 @@
   touch-action: pan-y;
 }
 
+.waveform.idle {
+  cursor: default;
+}
+
 .waveform:focus-visible {
   outline: 2px solid var(--ro-gold);
   outline-offset: 3px;
@@ -266,12 +270,16 @@
   flex: 1 1 0;
   min-width: 2px;
   border-radius: 2px;
-  background: rgba(36, 29, 21, 0.18);
-  transition: background 0.12s linear;
+  background: var(--ro-wave-idle);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transition:
+    background 0.12s linear,
+    box-shadow 0.12s linear;
 }
 
 .waveform-bar.played {
   background: linear-gradient(180deg, var(--ro-gold-bright), var(--ro-gold-deep));
+  box-shadow: 0 0 6px rgba(201, 162, 39, 0.45);
 }
 
 .player-lyrics {

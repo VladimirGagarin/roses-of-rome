@@ -3,6 +3,7 @@ import { FaPlay, FaPause, FaSyncAlt, FaRegHeart, FaHeart, FaMusic, FaTimes, FaSh
 import { FiMaximize2, FiMinimize2 } from "react-icons/fi";
 import { useLanguage } from "../context/LanguageContext";
 import { useAudioStore } from "./audioStore";
+import { useLoadingStore } from "./loadingStore";
 import { songUrl } from "../data/songSlug";
 import "./Player.css";
 
@@ -101,6 +102,9 @@ export default function AudioPlayer({
   const playNextUid = useAudioStore((s) => s.playNextUid);
   const playNextCount = useAudioStore((s) => s.playNextCount);
   const ackPlay = useAudioStore((s) => s.ackPlay);
+  const showLoading = useLoadingStore((s) => s.show);
+  const hideLoading = useLoadingStore((s) => s.hide);
+  const loadingKey = `audio-${uid}`;
 
   const t = {
     open: { en: "Open lyrics in focus mode", it: "Apri le liriche in modalità focus" },
@@ -183,8 +187,9 @@ export default function AudioPlayer({
   useEffect(() => {
     return () => {
       if (useAudioStore.getState().activeId === uid) clearActive();
+      hideLoading(loadingKey);
     };
-  }, [uid, clearActive]);
+  }, [uid, clearActive, hideLoading, loadingKey]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -292,12 +297,13 @@ export default function AudioPlayer({
 
   const scrubbingRef = useRef(false);
   const onWaveformPointerDown = (event) => {
+    if (!isCurrent) return;
     scrubbingRef.current = true;
     event.currentTarget.setPointerCapture?.(event.pointerId);
     seek(event);
   };
   const onWaveformPointerMove = (event) => {
-    if (scrubbingRef.current) seek(event);
+    if (isCurrent && scrubbingRef.current) seek(event);
   };
   const onWaveformPointerUp = (event) => {
     scrubbingRef.current = false;
@@ -308,7 +314,7 @@ export default function AudioPlayer({
 
   const onWaveformKeyDown = (event) => {
     const audio = audioRef.current;
-    if (!audio || !duration) return;
+    if (!isCurrent || !audio || !duration) return;
     if (event.key === "ArrowRight") {
       event.preventDefault();
       seekTo((audio.currentTime + 5) / duration);
@@ -344,14 +350,15 @@ export default function AudioPlayer({
         </div>
       )}
 
-      {!big && isCurrent && (
+      {!big && (
         <div className="waveform-row">
-          <span className="player-time">{formatTime(currentTime)}</span>
+          {isCurrent && <span className="player-time">{formatTime(currentTime)}</span>}
           <div
-            className="waveform"
+            className={`waveform${isCurrent ? "" : " idle"}`}
             role="slider"
-            tabIndex={0}
+            tabIndex={isCurrent ? 0 : -1}
             aria-label={t.seek[language]}
+            aria-disabled={!isCurrent}
             aria-valuemin={0}
             aria-valuemax={Math.round(duration) || 0}
             aria-valuenow={Math.round(currentTime)}
@@ -370,7 +377,7 @@ export default function AudioPlayer({
               />
             ))}
           </div>
-          <span className="player-time">{formatTime(duration)}</span>
+          {isCurrent && <span className="player-time">{formatTime(duration)}</span>}
         </div>
       )}
 
@@ -483,23 +490,46 @@ export default function AudioPlayer({
           setIsPlaying(true);
           setActive(uid, rootRef.current);
         }}
-        onPause={() => setIsPlaying(false)}
-        onWaiting={() => setLoading(true)}
-        onStalled={() => setLoading(true)}
-        onCanPlay={() => setLoading(false)}
-        onCanPlayThrough={() => setLoading(false)}
+        onPause={() => {
+          setIsPlaying(false);
+          setLoading(false);
+          hideLoading(loadingKey);
+        }}
+        onWaiting={() => {
+          setLoading(true);
+          showLoading(loadingKey, true);
+        }}
+        onStalled={() => {
+          setLoading(true);
+          showLoading(loadingKey, true);
+        }}
+        onCanPlay={() => {
+          setLoading(false);
+          hideLoading(loadingKey);
+        }}
+        onCanPlayThrough={() => {
+          setLoading(false);
+          hideLoading(loadingKey);
+        }}
         onPlaying={() => {
           setIsPlaying(true);
           setLoading(false);
+          hideLoading(loadingKey);
           setActive(uid, rootRef.current);
         }}
         onEnded={() => {
           setIsPlaying(false);
+          setLoading(false);
+          hideLoading(loadingKey);
           setLyricsExpanded(false);
           markEnded(uid);
           if (activeId === uid) clearActive();
         }}
-        onError={() => setError(true)}
+        onError={() => {
+          setError(true);
+          setLoading(false);
+          hideLoading(loadingKey);
+        }}
       />
 
       <div className="player-head">

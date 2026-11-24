@@ -1,0 +1,184 @@
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(201, 162, 39, 0.18), transparent 58%),
+    rgba(8, 6, 4, 0.9);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  overscroll-behavior: contain;
+  animation: roLoadingFade 0.2s ease;
+}
+
+.loading-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 3px,
+    rgba(255, 246, 223, 0.035) 4px
+  );
+  animation: roLoadingScan 1.6s linear infinite;
+}
+
+.loading-frame {
+  position: relative;
+  width: min(560px, 94vw);
+  padding: 2.2rem 1.8rem 1.8rem;
+  overflow: hidden;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: var(--ro-radius-lg);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 162, 39, 0.14), transparent 65%),
+    linear-gradient(160deg, rgba(36, 29, 21, 0.96), rgba(12, 9, 5, 0.98));
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.6),
+    0 0 60px rgba(201, 162, 39, 0.2);
+}
+
+.loading-frame::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--ro-gold-bright), transparent);
+  animation: roLoadingSweep 2.4s linear infinite;
+}
+
+.loading-kicker,
+.loading-status {
+  display: block;
+  text-align: center;
+  font-family: var(--ro-font-display);
+  font-size: 0.66rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ro-gold-bright);
+}
+
+.loading-kicker {
+  color: rgba(246, 239, 225, 0.7);
+}
+
+.loading-lines {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 1.6rem 0 1.7rem;
+  min-height: 3.4rem;
+}
+
+.loading-line {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  min-height: 1.5em;
+  white-space: pre;
+  font-family: var(--ro-font-display);
+  font-size: clamp(0.86rem, 2.5vw, 1.28rem);
+  letter-spacing: 0.13em;
+  color: rgba(246, 239, 225, 0.35);
+  transition:
+    opacity 0.14s ease,
+    transform 0.14s ease;
+}
+
+.loading-lines.clearing .loading-line {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.loading-line.active {
+  color: var(--ro-gold-bright);
+  text-shadow: 0 0 14px rgba(201, 162, 39, 0.55);
+}
+
+.loading-ghost {
+  color: rgba(212, 175, 55, 0.2);
+}
+
+.loading-caret {
+  display: inline-block;
+  color: var(--ro-gold-bright);
+  animation: roLoadingCaret 0.7s steps(1) infinite;
+}
+
+.loading-meter {
+  height: 2px;
+  overflow: hidden;
+  background: rgba(246, 239, 225, 0.12);
+}
+
+.loading-meter span {
+  display: block;
+  height: 100%;
+  width: 35%;
+  background: linear-gradient(90deg, var(--ro-gold-deep), var(--ro-gold-bright));
+  box-shadow: 0 0 12px rgba(201, 162, 39, 0.7);
+  animation: roLoadingMeter 2.5s ease-in-out infinite;
+}
+
+.loading-status {
+  margin-top: 1rem;
+  color: rgba(246, 239, 225, 0.55);
+}
+
+@keyframes roLoadingFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes roLoadingCaret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes roLoadingScan {
+  to {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes roLoadingSweep {
+  to {
+    left: 100%;
+  }
+}
+
+@keyframes roLoadingMeter {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(310%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-overlay,
+  .loading-overlay::after,
+  .loading-frame::before,
+  .loading-caret,
+  .loading-meter span {
+    animation: none;
+  }
+}
