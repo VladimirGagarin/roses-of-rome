@@ -13,6 +13,11 @@ import "./Music.css";
 const SITE_URL = "https://vladimirgagarin.github.io/roses-of-rome";
 const RESUME_KEY = "roLastPlayed";
 const AUTOPLAY_KEY = "roAutoplay";
+const NOW_PLAYING_KEY = "now_playing";
+
+function getNowPlayingParam() {
+  return new URLSearchParams(window.location.search).get(NOW_PLAYING_KEY) || null;
+}
 
 function shuffleList(source) {
   const arr = [...source];
@@ -95,10 +100,20 @@ export default function Music() {
     [songs, slugParam]
   );
 
+  const [nowPlayingId, setNowPlayingId] = useState(getNowPlayingParam);
+  const nowPlayingSong = useMemo(
+    () =>
+      nowPlayingId
+        ? songs.find((s) => (s.songId || s.songFile) === nowPlayingId) || null
+        : null,
+    [songs, nowPlayingId]
+  );
+
   const resume = useMemo(() => {
     if (slugParam) return null;
     const params = new URLSearchParams(window.location.search);
     if (params.get("from_share")) return null;
+    if (params.get(NOW_PLAYING_KEY)) return null;
     try {
       const raw = sessionStorage.getItem(RESUME_KEY);
       if (!raw) return null;
@@ -125,6 +140,14 @@ export default function Music() {
     return null;
   });
 
+  const clearNowPlayingParam = () => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has(NOW_PLAYING_KEY)) return;
+    url.searchParams.delete(NOW_PLAYING_KEY);
+    window.history.replaceState({}, "", url);
+    setNowPlayingId(null);
+  };
+
   const clearShareParam = () => {
     if (slugParam) {
       navigate({
@@ -132,12 +155,14 @@ export default function Music() {
         search: category ? `?category=${encodeURIComponent(category)}` : "",
       });
       setShareId(null);
+      clearNowPlayingParam();
       return;
     }
     const url = new URL(window.location.href);
     url.searchParams.delete("from_share");
     window.history.replaceState({}, "", url);
     setShareId(null);
+    clearNowPlayingParam();
   };
 
   const albums = useMemo(() => {
@@ -159,6 +184,17 @@ export default function Music() {
     const params = new URLSearchParams(window.location.search);
     const cat = params.get("category");
     if (cat && albums.some(([album]) => album === cat)) return cat;
+    if (nowPlayingId) {
+      const match = albums.find(([, albumSongs]) =>
+        albumSongs.some((song) => (song.songId || song.songFile) === nowPlayingId)
+      );
+      if (match) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("category", match[0]);
+        window.history.replaceState({}, "", url);
+        return match[0];
+      }
+    }
     if (shareId) {
       const match = albums.find(([, albumSongs]) =>
         albumSongs.some((song) => (song.songId || song.songFile) === shareId)
@@ -184,6 +220,7 @@ export default function Music() {
       });
       setCategory(cat);
       setShareId(null);
+      setNowPlayingId(null);
       return;
     }
     const url = new URL(window.location.href);
@@ -193,9 +230,11 @@ export default function Music() {
       url.searchParams.delete("category");
     }
     url.searchParams.delete("from_share");
+    url.searchParams.delete(NOW_PLAYING_KEY);
     window.history.replaceState({}, "", url);
     setCategory(cat);
     setShareId(null);
+    setNowPlayingId(null);
   };
 
   const [infoAlbum, setInfoAlbum] = useState(null);
@@ -264,14 +303,35 @@ export default function Music() {
     );
   }, [activeId, songs]);
 
+  const previousActiveRef = useRef(activeId);
+  useEffect(() => {
+    const previous = previousActiveRef.current;
+    previousActiveRef.current = activeId;
+    if (!category) return;
+    if (activeId && activeId !== previous) {
+      const url = new URL(window.location.href);
+      url.searchParams.set(NOW_PLAYING_KEY, activeId);
+      window.history.replaceState({}, "", url);
+      setNowPlayingId(activeId);
+    } else if (!activeId && previous) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has(NOW_PLAYING_KEY)) {
+        url.searchParams.delete(NOW_PLAYING_KEY);
+        window.history.replaceState({}, "", url);
+      }
+      setNowPlayingId(null);
+    }
+  }, [activeId, category]);
+
   const focusedSong = useMemo(
     () =>
       slugSong ||
+      nowPlayingSong ||
       (shareId
         ? songs.find((s) => (s.songId || s.songFile) === shareId)
         : null) ||
       null,
-    [slugSong, shareId, songs]
+    [slugSong, nowPlayingSong, shareId, songs]
   );
   const focusedName =
     focusedSong?.songName?.[language] || focusedSong?.songName?.en || "";
@@ -379,15 +439,18 @@ export default function Music() {
               <div className="music-album-grid">
                 {albumSongs.map((song) => {
                   const songUid = song.songId || song.songFile;
-                  const isShared = !!shareId && !!songUid && songUid === shareId;
+                  const isNowPlaying = !!nowPlayingId && !!songUid && songUid === nowPlayingId;
+                  const isShared = !isNowPlaying && !!shareId && !!songUid && songUid === shareId;
                   return (
                     <AudioPlayer
                       key={song.songId || song.songFile}
                       song={song}
                       autoExpand={isShared}
                       autoPrompt={isShared && !!resume && resume.uid === songUid}
+                      autoResume={isNowPlaying}
                       loopDisabled={autoNext}
                       onExitFocus={isShared ? clearShareParam : undefined}
+                      onResumeCancel={isNowPlaying ? clearNowPlayingParam : undefined}
                     />
                   );
                 })}

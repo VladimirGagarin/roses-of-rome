@@ -42,8 +42,10 @@ export default function AudioPlayer({
   song,
   autoExpand = false,
   autoPrompt = false,
+  autoResume = false,
   loopDisabled = false,
   onExitFocus,
+  onResumeCancel,
 }) {
   const { language } = useLanguage();
   const audioRef = useRef(null);
@@ -145,23 +147,24 @@ export default function AudioPlayer({
   }, [uid]);
 
   useEffect(() => {
-    if (!autoExpand) return;
+    if (!autoExpand && !autoResume) return;
+    if (rootRef.current && typeof rootRef.current.scrollIntoView === "function") {
+      rootRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
     if (autoPrompt) {
-      if (rootRef.current && typeof rootRef.current.scrollIntoView === "function") {
-        rootRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
       setRetryPrompt(true);
+      return;
+    }
+    if (autoResume) {
+      playAudio(() => setRetryPrompt(true));
       return;
     }
     if (hasLyrics) {
       setLyricsExpanded(true);
       return;
     }
-    if (rootRef.current && typeof rootRef.current.scrollIntoView === "function") {
-      rootRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
     playAudio(() => setRetryPrompt(true));
-  }, [autoExpand, hasLyrics, autoPrompt, playAudio]);
+  }, [autoExpand, autoResume, hasLyrics, autoPrompt, playAudio]);
 
   useEffect(() => {
     if (playNextCount === 0 || playNextUid !== uid) return;
@@ -182,6 +185,11 @@ export default function AudioPlayer({
       rootRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     playAudio(() => setError(true));
+  };
+
+  const cancelResume = () => {
+    setRetryPrompt(false);
+    if (autoResume && typeof onResumeCancel === "function") onResumeCancel();
   };
 
   useEffect(() => {
@@ -615,7 +623,7 @@ export default function AudioPlayer({
               <button
                 type="button"
                 className="player-confirm-no"
-                onClick={() => setRetryPrompt(false)}
+                onClick={cancelResume}
               >
                 {t.no[language]}
               </button>
