@@ -154,6 +154,13 @@ import N148 from "../assets/audios/Leo ni Siku Yako-[AudioTrimmer.com] (1).mp3";
 import N149 from "../assets/audios/Our Shining Star (1).mp3";
 import N150 from "../assets/audios/Paint the Heavens.mp3";
 import N151 from "../assets/audios/berlin.mp3";
+import N152 from "../assets/audios/Blessed Sister Maria Carola.mp3";
+import N153 from "../assets/audios/Fololo.mp3";
+import N154 from "../assets/audios/Kwa Nini Nidanganye official.mp3";
+import N155 from "../assets/audios/Mbingu Si Nyumbani Kwangu worship.mp3";
+import N156 from "../assets/audios/Mu yi fure har abada.mp3";
+import N157 from "../assets/audios/Red Till We Die.mp3";
+import N158 from "../assets/audios/origi.mp3";
 import { SONG_UUIDS } from "./songs";
 
 // One stable id per unlisted song: first the reusable crypto-random ids
@@ -266,7 +273,14 @@ UNLISTED_IDS.push(
   "83c904db-6f60-4129-8700-97c79e310fd1",
   "ea58c26c-a438-4f3c-bd6a-510200dc60c4",
   "7e70f89e-823c-4afc-9aa3-f42620618a01",
-  "4be8bc5b-fc4f-4224-947b-31e1925b81a2"
+  "4be8bc5b-fc4f-4224-947b-31e1925b81a2",
+  "a2d9d223-ee5e-4b0c-a487-74ed025a0594",
+  "cd5dd02f-3e8e-4e65-9d44-a865f58543a7",
+  "562d73f8-8fae-4dee-b2fc-f7244cb5911f",
+  "8ec43c41-f645-48ca-9156-34469c6d8246",
+  "052f7b4d-4ed9-463f-ba20-59fdec7cfb01",
+  "379a6dc2-aaf1-42fc-bc62-969936a5a895",
+  "9822da16-fddf-4a2e-8cf4-e05b2e229c83"
 );
 
 export function NewSongs() {
@@ -423,5 +437,12 @@ export function NewSongs() {
     { songFile: N149, songName: { en: "Our Shining Star (1)", it: "Our Shining Star (1)" } },
     { songFile: N150, songName: { en: "Paint the Heavens", it: "Paint the Heavens" } },
     { songFile: N151, songName: { en: "Berlin", it: "Berlin" } },
+    { songFile: N152, songName: { en: "Blessed Sister Maria Carola", it: "Blessed Sister Maria Carola" } },
+    { songFile: N153, songName: { en: "Fololo", it: "Fololo" } },
+    { songFile: N154, songName: { en: "Kwa Nini Nidanganye", it: "Kwa Nini Nidanganye" } },
+    { songFile: N155, songName: { en: "Mbingu Si Nyumbani Kwangu worship", it: "Mbingu Si Nyumbani Kwangu worship" } },
+    { songFile: N156, songName: { en: "Mu yi fure har abada", it: "Mu yi fure har abada" } },
+    { songFile: N157, songName: { en: "Red Till We Die", it: "Red Till We Die" } },
+    { songFile: N158, songName: { en: "origi", it: "origi" } },
   ].map((s, i) => ({ ...s, songId: UNLISTED_IDS[i], songAlbum: "Unlisted" }));
 }
