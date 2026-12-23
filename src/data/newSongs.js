@@ -161,6 +161,9 @@ import N155 from "../assets/audios/Mbingu Si Nyumbani Kwangu worship.mp3";
 import N156 from "../assets/audios/Mu yi fure har abada.mp3";
 import N157 from "../assets/audios/Red Till We Die.mp3";
 import N158 from "../assets/audios/origi.mp3";
+import N159 from "../assets/audios/Bwana Sehemu Yangu.mp3";
+import N160 from "../assets/audios/E mohala mau loa kākou.mp3";
+import N161 from "../assets/audios/MY LOVE FOR YOU, ROME.mp3";
 import { SONG_UUIDS } from "./songs";
 
 // One stable id per unlisted song: first the reusable crypto-random ids
@@ -444,5 +447,8 @@ export function NewSongs() {
     { songFile: N156, songName: { en: "Mu yi fure har abada", it: "Mu yi fure har abada" } },
     { songFile: N157, songName: { en: "Red Till We Die", it: "Red Till We Die" } },
     { songFile: N158, songName: { en: "origi", it: "origi" } },
+    { songFile: N159, songName: { en: "Bwana Sehemu Yangu", it: "Bwana Sehemu Yangu" } },
+    { songFile: N160, songName: { en: "E mohala mau loa kākou", it: "E mohala mau loa kākou" } },
+    { songFile: N161, songName: { en: "MY LOVE FOR YOU, ROME", it: "MY LOVE FOR YOU, ROME" } },
   ].map((s, i) => ({ ...s, songId: UNLISTED_IDS[i], songAlbum: "Unlisted" }));
 }
